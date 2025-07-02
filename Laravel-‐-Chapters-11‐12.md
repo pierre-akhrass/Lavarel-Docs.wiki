@@ -55,17 +55,25 @@ public function __construct(public string $type, public string $message) {}
 
 ---
 
-## Using Slots
+### What is a `$slot` in Laravel Components?
 
-### Default Slot
+In Laravel Blade components, a **slot** is a placeholder for the **content that you pass into a component** when you use it.
 
-```blade
-<x-alert type="success">
-    <strong>Congrats!</strong> You did it.
-</x-alert>
-```
+---
 
-Inside the component view:
+### Think of it Like This:
+
+Imagine you have a reusable component called `<x-alert>`.
+
+You want the **look** of the alert to always be the same (colors, layout), but the **message** inside the alert should change.
+
+That dynamic message goes into the **slot**.
+
+---
+
+### Step-by-Step Example
+
+#### 1. Component Blade file: `resources/views/components/alert.blade.php`
 
 ```blade
 <div class="alert alert-{{ $type }}">
@@ -73,21 +81,69 @@ Inside the component view:
 </div>
 ```
 
-### Named Slot
+Here, `{{ $slot }}` will be replaced with whatever content you place **inside** the `<x-alert>` tag.
+
+#### 2. Using the Component in a View:
 
 ```blade
-<x-modal>
-    <x-slot name="title">Delete Post</x-slot>
-    Are you sure?
-</x-modal>
+<x-alert type="success">
+    Your changes have been saved successfully!
+</x-alert>
 ```
 
-Component:
+#### 3. Rendered Output:
+
+```html
+<div class="alert alert-success">
+    Your changes have been saved successfully!
+</div>
+```
+
+So the text `Your changes have been saved successfully!` is what fills the `$slot`.
+
+---
+
+## Why Use Slots?
+
+- You create a consistent **layout or design** once.
+- You reuse it with **different content** in different places.
+- Clean separation of structure (component) and content (slot).
+
+---
+
+## Named Slots (Advanced)
+
+You can also define multiple custom areas using **named slots**.
+
+### Component Blade file:
 
 ```blade
-<h2>{{ $title }}</h2>
-<div>{{ $slot }}</div>
+<div class="card">
+    <div class="card-header">
+        {{ $title }}
+    </div>
+    <div class="card-body">
+        {{ $slot }}
+    </div>
+</div>
 ```
+
+### Usage:
+
+```blade
+<x-card>
+    <x-slot:title>
+        My Card Title
+    </x-slot:title>
+
+    This is the body of the card.
+</x-card>
+```
+
+`{{ $title }}` becomes `My Card Title`, and `{{ $slot }}` becomes `This is the body...`
+
+---
+
 
 ---
 
