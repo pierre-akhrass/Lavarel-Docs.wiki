@@ -208,26 +208,7 @@ Used for:
 - Modals
 - Layouts
 
-Example:
 
-```blade
-<x-nav-link :href="route('post.index')" :active="request()->routeIs('post.index')">
-    {{ __('Post') }}
-</x-nav-link>
-```
-
----
-
-## Testing Blade Components
-
-Use Laravel’s test suite to:
-- Assert rendering behavior
-- Validate props/slots
-- Confirm HTML structure
-
----
-
-Blade components are **essential for scalable Laravel apps**. They ensure consistent UI and streamline team collaboration and testing.
 
 ## Chapter 12: Seeders and Factories
 
