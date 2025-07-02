@@ -375,17 +375,7 @@ public function test_post_creation()
 }
 ```
 
----
-
-### 📌 Tips
-
-- Use `php artisan tinker` to try out factory data.
-- Organize seeders by domain: `AdminSeeder`, `ContentSeeder`, etc.
-- Faker supports localization: `fake('es_ES')->name()` for Spanish names.
-
----
-
-### 🧼 Reset and Reseed Database
+### Reset and Reseed Database
 
 ```bash
 php artisan migrate:fresh --seed
