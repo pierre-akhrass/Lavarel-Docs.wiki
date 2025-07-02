@@ -216,14 +216,14 @@ Laravel's **database seeding** and **model factories** are powerful tools that a
 
 ---
 
-### 🔧 What are Seeders and Factories?
+### What are Seeders and Factories?
 
 - **Seeders** are classes that insert records into your database.
 - **Factories** define the blueprint for generating model instances with random/fake data using the `Faker` library.
 
 ---
 
-### 🛠️ Creating a Seeder
+### Creating a Seeder
 
 Create a new seeder class:
 
@@ -250,7 +250,7 @@ class UserSeeder extends Seeder
 
 ---
 
-### 🏗️ Creating a Factory
+### Creating a Factory
 
 Generate a factory linked to a model:
 
@@ -283,7 +283,7 @@ class UserFactory extends Factory
 
 ---
 
-### 🔁 Running Seeders
+### Running Seeders
 
 Run a specific seeder:
 
@@ -305,7 +305,7 @@ php artisan migrate:fresh --seed
 
 ---
 
-### 📂 DatabaseSeeder File
+### DatabaseSeeder File
 
 Located in `database/seeders/DatabaseSeeder.php`. Use it to call multiple seeders:
 
@@ -321,7 +321,7 @@ public function run(): void
 
 ---
 
-### 🧪 Factory States and Overrides
+### Factory States and Overrides
 
 Define specialized versions (states) of a model:
 
@@ -344,7 +344,7 @@ User::factory()->create([
 
 ---
 
-### 🌱 Seeding Relationships
+### Seeding Relationships
 
 Seed users with posts and comments:
 
@@ -363,7 +363,7 @@ Ensure factories like `PostFactory` and `CommentFactory` define `user_id`/`post_
 
 ---
 
-### ✅ Testing Use Case
+### Testing Use Case
 
 Use factories in tests:
 
