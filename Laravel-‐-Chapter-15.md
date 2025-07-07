@@ -91,6 +91,14 @@ Cache::remember('posts', now()->addMinutes(10), function () {
     return Post::all();
 });
 ```
+Equivalent code:
+if (Cache::has('posts')) {
+    return Cache::get('posts');
+} else {
+    $posts = Post::all();
+    Cache::put('posts', $posts, now()->addMinutes(10));
+    return $posts;
+}
 
 Or `rememberForever()`:
 
