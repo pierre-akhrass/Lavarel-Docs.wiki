@@ -241,7 +241,7 @@ Speed up production apps by caching route definitions:
 
 ```bash
 php artisan route:cache
-
+```
 Reads all your routes (from routes/web.php, routes/api.php, etc.)
 
 Compiles them into a cached file stored in:
@@ -249,9 +249,9 @@ bootstrap/cache/routes-v7.php (or similar)
 
 Improves performance by reducing file parsing and route registration time
 
-
+```
 php artisan route:clear
-
+```
 Use this if:
 
 You changed a route.
@@ -259,7 +259,7 @@ You changed a route.
 You added a closure route.
 
 You're switching between environments.
-```
+
 
 ---
 
