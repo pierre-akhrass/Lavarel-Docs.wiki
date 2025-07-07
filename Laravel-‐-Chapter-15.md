@@ -92,7 +92,7 @@ Cache::remember('posts', now()->addMinutes(10), function () {
 });
 ```
 Equivalent code:
-
+```
 if (Cache::has('posts')) {
 
     return Cache::get('posts');
@@ -107,7 +107,7 @@ else
     return $posts;
 
 }
-
+```
 Or `rememberForever()`:
 
 ```php
