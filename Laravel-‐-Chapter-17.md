@@ -1,6 +1,6 @@
 # Chapter 17: Roles and Permissions (Spatie) – Full Explanation
 
-## 📌 Introduction
+## Introduction
 
 Managing roles and permissions is a vital part of securing any Laravel application. The [Spatie Laravel-Permission](https://spatie.be/docs/laravel-permission) package makes this easy, scalable, and elegant.
 
@@ -8,7 +8,7 @@ Instead of manually using a `role` column on the `users` table, this package use
 
 ---
 
-## 🎯 Goals
+## Goals
 
 We aim to:
 - Create roles like **Admin**, **Editor**, **Reader**
@@ -18,7 +18,7 @@ We aim to:
 
 ---
 
-## ⚙️ Installation and Configuration
+## Installation and Configuration
 
 ### 1. Install the package
 
