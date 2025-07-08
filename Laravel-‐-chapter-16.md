@@ -226,21 +226,3 @@ Gate::authorize('update', $post);
 Throws an exception if not authorized.
 
 ---
-
-## before() Method in Policy
-
-Executes before all other policy methods.
-
-```php
-public function before(User $user, string $ability): bool|null
-{
-    if ($user->isAdmin()) {
-        return null; // continue to specific rule
-    }
-    return false; // deny all actions
-}
-```
-
----
-
-Laravel Gates and Policies give your application a robust and clean way to handle authorization across models and actions.
