@@ -91,9 +91,9 @@ if (!Gate::allows('update-post', $post)) {
     abort(403);
 }
 ```
-
 This checks authorization — specifically, whether the currently logged-in user is allowed to update a given post.
 If they are not authorized, the request is aborted with a 403 Forbidden error.
+
 ---
 
 ## Using Policies
@@ -131,8 +131,13 @@ Policies are auto-discovered if:
 
 ```php
 Gate::allows('update', $post)
+```
+Returns true if the current user is allowed to perform the 'update' action on the $post.
+
+```
 Gate::denies('delete', $post)
 ```
+Returns true if the user is NOT allowed to delete the post.
 
 In controller:
 ```php
@@ -140,6 +145,7 @@ if (!Gate::allows('index', $posts[0])) {
     abort(403);
 }
 ```
+This checks if the current user is allowed to perform the 'index' action on the first post in the list ($posts[0]).
 
 ---
 
