@@ -1,4 +1,4 @@
-# Chapter 17: Roles and Permissions (Spatie) – Full Explanation
+# Roles and Permissions (Spatie)
 
 ## Introduction
 
