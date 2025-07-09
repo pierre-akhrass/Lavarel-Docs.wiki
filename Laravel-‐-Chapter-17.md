@@ -32,6 +32,10 @@ composer require spatie/laravel-permission
 php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
 ```
 
+It copies (publishes) the configuration and migration files for the Spatie Laravel Permission package into your own Laravel project so you can:
+* Edit the config file to customize how roles and permissions work.
+* Run the database migration to create the required database tables.
+
 ### 3. Run migrations
 
 ```bash
