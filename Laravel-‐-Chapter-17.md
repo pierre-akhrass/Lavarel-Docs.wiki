@@ -167,31 +167,6 @@ $user->hasExactRoles(['Admin', 'Editor']);
 
 ---
 
-## CRUD for Roles and Permissions
-
-### Routes
-
-```php
-Route::resource('role', RoleController::class);
-Route::resource('permission', PermissionController::class);
-```
-
-### Sample Controller (RoleController.php)
-
-```php
-public function index() {
-    $roles = Role::paginate(10);
-    return view('dashboard.role.index', compact('roles'));
-}
-
-public function store(StoreRequest $request) {
-    Role::create($request->validated());
-    return to_route('role.index')->with('status', 'Role created');
-}
-```
-
----
-
 ## Managing Permissions via Components
 
 ### Features of `Manage` Component:
